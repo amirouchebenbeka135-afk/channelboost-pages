@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Supprimer mon compte — ChannelBoost</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+    line-height: 1.6;
+    color: #1a1a1a;
+    background: #F6F4EE;
+  }
+  h1 { font-size: 24px; margin-bottom: 4px; }
+  p.subtitle { color: #555; margin-top: 0; }
+  .card {
+    background: #fff;
+    border: 1px solid #e2e0d8;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+  }
+  label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid #ccc8ba;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+  button {
+    width: 100%;
+    min-height: 48px;
+    border: none;
+    border-radius: 8px;
+    background: #6D4AFF;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  button:disabled { opacity: 0.55; cursor: default; }
+  button.secondary { background: #fff; color: #1a1a1a; border: 1px solid #ccc8ba; margin-top: 8px; }
+  .danger-text { color: #B3261E; font-size: 13px; }
+  .confirm-box {
+    display: none;
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 8px;
+    background: #FCEBEA;
+    border: 1px solid #f3b8b4;
+  }
+  .confirm-box.visible { display: block; }
+  .confirm-box p { margin: 0 0 12px; font-size: 13px; color: #7a1f1a; }
+  .message {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    display: none;
+  }
+  .message.success { display: block; background: #E4F5E8; color: #16693B; }
+  .message.error { display: block; background: #FCEBEA; color: #B3261E; }
+  .warning {
+    background: #FFF4E5;
+    border: 1px solid #f0c36d;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Supprimer mon compte</h1>
+<p class="subtitle">ChannelBoost — suppression sans avoir l'application installée</p>
+
+<p class="danger-text">
+  Cette action est irréversible : ton profil, ton portefeuille, tes
+  placements, ton historique de transactions et tes signalements seront
+  définitivement effacés.
+</p>
+
+<div class="card">
+  <label for="email">Adresse e-mail</label>
+  <input id="email" type="email" autocomplete="email" placeholder="exemple@email.com" />
+
+  <label for="password">Mot de passe</label>
+  <input id="password" type="password" autocomplete="current-password" placeholder="Ton mot de passe ChannelBoost" />
+
+  <button id="submit-btn" type="button">Supprimer définitivement mon compte</button>
+
+  <div id="confirm-box" class="confirm-box">
+    <p>Es-tu sûr(e) ? Cette action est irréversible.</p>
+    <button id="confirm-btn" type="button">Oui, supprimer définitivement</button>
+    <button id="cancel-btn" type="button" class="secondary">Annuler</button>
+  </div>
+
+  <div id="message" class="message"></div>
+</div>
+
+<div class="warning">
+  Tu ne te souviens plus de ton mot de passe, ou tu préfères qu'on s'en
+  charge ? Écris-nous à <!-- TODO: adresse e-mail de support --> depuis
+  l'adresse associée à ton compte ; ta demande sera traitée sous
+  <!-- TODO: délai --> jours ouvrés.
+</div>
+
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
+
+  const SUPABASE_URL = 'https://ayacboowebxyufuifcgz.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable__W60SsCGBVIfqsqf5_IFpw_5wqoaAVq';
+
+  const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+  const emailInput = document.getElementById('email');
+  const passwordInput = document.getElementById('password');
+  const submitButton = document.getElementById('submit-btn');
+  const confirmBox = document.getElementById('confirm-box');
+  const confirmButton = document.getElementById('confirm-btn');
+  const cancelButton = document.getElementById('cancel-btn');
+  const messageBox = document.getElementById('message');
+
+  function showMessage(text, type) {
+    messageBox.textContent = text;
+    messageBox.className = 'message ' + type;
+  }
+
+  submitButton.addEventListener('click', () => {
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!email || !password) {
+      showMessage('Entre ton adresse e-mail et ton mot de passe.', 'error');
+      return;
+    }
+
+    messageBox.className = 'message';
+    confirmBox.classList.add('visible');
+    submitButton.disabled = true;
+  });
+
+  cancelButton.addEventListener('click', () => {
+    confirmBox.classList.remove('visible');
+    submitButton.disabled = false;
+  });
+
+  confirmButton.addEventListener('click', async () => {
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    confirmButton.disabled = true;
+    cancelButton.disabled = true;
+    showMessage('Suppression en cours…', 'success');
+
+    try {
+      const { data: signInData, error: signInError } =
+        await supabase.auth.signInWithPassword({ email, password });
+
+      if (signInError) {
+        throw new Error('Identifiants incorrects. Vérifie ton e-mail et ton mot de passe.');
+      }
+
+      const { error: deleteError } = await supabase.functions.invoke('delete-account');
+
+      if (deleteError) {
+        throw new Error('La suppression a échoué. Réessaie plus tard ou contacte le support.');
+      }
+
+      await supabase.auth.signOut();
+
+      showMessage('Ton compte et toutes tes données ont été supprimés.', 'success');
+      confirmBox.classList.remove('visible');
+      emailInput.value = '';
+      passwordInput.value = '';
+    } catch (error) {
+      showMessage(error.message || 'Une erreur est survenue.', 'error');
+      confirmBox.classList.remove('visible');
+      submitButton.disabled = false;
+      confirmButton.disabled = false;
+      cancelButton.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
