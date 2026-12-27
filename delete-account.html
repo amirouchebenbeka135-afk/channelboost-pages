@@ -1,195 +1,280 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Supprimer mon compte — ChannelBoost</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supprimer mon compte – Vidéophare</title>
+<meta name="description" content="Supprimer un compte Vidéophare (anciennement ChannelBoost), avec ou sans l’application.">
+<meta name="theme-color" content="#101c47">
 <style>
+  :root {
+    --nuit: #101c47;
+    --lumiere: #ffd152;
+    --rouge: #f04a2a;
+    --creme: #fff3dc;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    max-width: 480px;
-    margin: 0 auto;
-    padding: 32px 20px 80px;
-    line-height: 1.6;
-    color: #1a1a1a;
-    background: #F6F4EE;
+    margin: 0;
+    background: var(--creme);
+    color: var(--nuit);
+    font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    overflow-wrap: break-word;
   }
-  h1 { font-size: 24px; margin-bottom: 4px; }
-  p.subtitle { color: #555; margin-top: 0; }
-  .card {
-    background: #fff;
-    border: 1px solid #e2e0d8;
-    border-radius: 12px;
-    padding: 20px;
-    margin-top: 20px;
+  .page { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+  a { color: inherit; font-weight: 600; text-underline-offset: 0.2em; }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid var(--rouge);
+    outline-offset: 3px;
   }
-  label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+
+  header { background: var(--nuit); color: var(--creme); border-bottom: 0.5rem solid var(--rouge); }
+  header .page { padding-top: 1.5rem; padding-bottom: 1.75rem; }
+  .nom { margin: 0; font-size: 0.9rem; }
+  .nom strong { color: var(--lumiere); font-size: 1.2rem; font-weight: 800; }
+  .nom a { font-weight: inherit; }
+  h1 { font-size: clamp(1.9rem, 8vw, 2.6rem); line-height: 1.12; margin: 1.25rem 0 0.75rem; }
+  .date { margin: 0; }
+
+  main.page { padding-top: 1.75rem; padding-bottom: 3rem; }
+  h2 { font-size: 1.4rem; line-height: 1.25; margin: 2.5rem 0 0.6rem; }
+  h3 { font-size: 1.12rem; line-height: 1.35; margin: 1.6rem 0 0.4rem; }
+  p, ul, ol, dl { margin: 0 0 0.9rem; }
+  ul, ol { padding-left: 1.35rem; }
+  li { margin-bottom: 0.4rem; }
+  .essentiel {
+    background: var(--lumiere);
+    border-radius: 1rem;
+    padding: 1.25rem 1.25rem 0.5rem;
+    margin-bottom: 1.75rem;
+  }
+  .essentiel h2 { margin-top: 0; }
+
+  footer { background: var(--nuit); color: var(--creme); }
+  footer .page { padding-top: 1.5rem; padding-bottom: 2rem; }
+  footer nav { margin-bottom: 1rem; }
+  footer nav a { display: block; padding: 0.6rem 0; }
+  footer p { margin-bottom: 0.5rem; }
+  form { border: 3px solid var(--nuit); border-radius: 1rem; padding: 1.25rem; margin: 1rem 0; }
+  label { display: block; font-weight: 700; margin-bottom: 0.3rem; }
   input {
     width: 100%;
-    box-sizing: border-box;
-    min-height: 44px;
-    padding: 0 12px;
-    border: 1px solid #ccc8ba;
-    border-radius: 8px;
-    font-size: 15px;
-    margin-bottom: 16px;
+    min-height: 3rem;
+    padding: 0 0.9rem;
+    border: 2px solid var(--nuit);
+    border-radius: 0.6rem;
+    background: transparent;
+    color: var(--nuit);
+    font: inherit;
+    margin-bottom: 1rem;
   }
   button {
     width: 100%;
-    min-height: 48px;
-    border: none;
-    border-radius: 8px;
-    background: #6D4AFF;
-    color: #fff;
-    font-size: 15px;
+    min-height: 3.25rem;
+    border: 2px solid var(--nuit);
+    border-radius: 0.6rem;
+    background: var(--nuit);
+    color: var(--creme);
+    font: inherit;
     font-weight: 700;
     cursor: pointer;
   }
   button:disabled { opacity: 0.55; cursor: default; }
-  button.secondary { background: #fff; color: #1a1a1a; border: 1px solid #ccc8ba; margin-top: 8px; }
-  .danger-text { color: #B3261E; font-size: 13px; }
-  .confirm-box {
-    display: none;
-    margin-top: 16px;
-    padding: 14px;
-    border-radius: 8px;
-    background: #FCEBEA;
-    border: 1px solid #f3b8b4;
-  }
-  .confirm-box.visible { display: block; }
-  .confirm-box p { margin: 0 0 12px; font-size: 13px; color: #7a1f1a; }
-  .message {
-    margin-top: 16px;
-    padding: 12px 14px;
-    border-radius: 8px;
-    font-size: 14px;
-    display: none;
-  }
-  .message.success { display: block; background: #E4F5E8; color: #16693B; }
-  .message.error { display: block; background: #FCEBEA; color: #B3261E; }
-  .warning {
-    background: #FFF4E5;
-    border: 1px solid #f0c36d;
-    border-radius: 8px;
-    padding: 12px 14px;
-    font-size: 13px;
-    margin-top: 16px;
-  }
+  #confirm-box { border-top: 3px solid var(--rouge); margin-top: 1.25rem; padding-top: 1rem; }
+  #confirm-btn { background: var(--rouge); color: var(--nuit); font-size: 1.2rem; }
+  #cancel-btn { background: transparent; color: var(--nuit); margin-top: 0.75rem; }
+  #message { font-weight: 700; }
+  #message:empty, [hidden] { display: none; }
 </style>
 </head>
 <body>
 
-<h1>Supprimer mon compte</h1>
-<p class="subtitle">ChannelBoost — suppression sans avoir l'application installée</p>
-
-<p class="danger-text">
-  Cette action est irréversible : ton profil, ton portefeuille, tes
-  placements, ton historique de transactions et tes signalements seront
-  définitivement effacés.
-</p>
-
-<div class="card">
-  <label for="email">Adresse e-mail</label>
-  <input id="email" type="email" autocomplete="email" placeholder="exemple@email.com" />
-
-  <label for="password">Mot de passe</label>
-  <input id="password" type="password" autocomplete="current-password" placeholder="Ton mot de passe ChannelBoost" />
-
-  <button id="submit-btn" type="button">Supprimer définitivement mon compte</button>
-
-  <div id="confirm-box" class="confirm-box">
-    <p>Es-tu sûr(e) ? Cette action est irréversible.</p>
-    <button id="confirm-btn" type="button">Oui, supprimer définitivement</button>
-    <button id="cancel-btn" type="button" class="secondary">Annuler</button>
+<header>
+  <div class="page">
+    <p class="nom"><strong><a href="index.html">Vidéophare</a></strong> (anciennement ChannelBoost)</p>
+    <h1>Supprimer mon compte</h1>
+    <p class="date">Dernière mise à jour&nbsp;: 27&nbsp;décembre 2026</p>
   </div>
+</header>
 
-  <div id="message" class="message"></div>
-</div>
+<main class="page">
+<p>Cette page supprime un compte de <strong>Vidéophare (anciennement ChannelBoost)</strong>, l’application Android du développeur «&nbsp;Amieco&nbsp;». Tu n’as pas besoin d’avoir l’application.</p>
 
-<div class="warning">
-  Tu ne te souviens plus de ton mot de passe, ou tu préfères qu'on s'en
-  charge ? Écris-nous à amirouchebenbeka50@gmail.com depuis
-  l'adresse associée à ton compte ; ta demande sera traitée sous
-  30 jours.
-</div>
+<section class="essentiel" aria-labelledby="facons">
+<h2 id="facons">Trois façons de faire</h2>
+<ol>
+<li><strong>Sur cette page</strong>, avec l’adresse e-mail et le mot de passe de ton compte&nbsp;: <a href="#formulaire">va au formulaire</a>.</li>
+<li><strong>Dans l’application</strong>&nbsp;: ouvre Compte, touche «&nbsp;Supprimer mon compte&nbsp;», coche «&nbsp;Je veux tout supprimer.&nbsp;», puis confirme.</li>
+<li><strong>Par e-mail</strong>, si tu as oublié ton mot de passe&nbsp;: écris «&nbsp;Supprimer mon compte&nbsp;» à <a href="mailto:amirouchebenbeka50@gmail.com">amirouchebenbeka50@gmail.com</a>, depuis l’adresse de ton compte. C’est fait en 7&nbsp;jours au plus.</li>
+</ol>
+</section>
 
-<script type="module">
-  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
+<h2 id="formulaire">Le formulaire</h2>
+<p>La suppression est immédiate et définitive.</p>
+<noscript><p><strong>Ce formulaire a besoin de JavaScript, qui est coupé dans ton navigateur. Écris-nous à <a href="mailto:amirouchebenbeka50@gmail.com">amirouchebenbeka50@gmail.com</a>.</strong></p></noscript>
+<form id="delete-form" novalidate>
+  <label for="email">Adresse e-mail</label>
+  <input id="email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false">
+  <label for="password">Mot de passe</label>
+  <input id="password" name="password" type="password" autocomplete="current-password">
+  <button id="submit-btn" type="submit">Continuer</button>
+  <div id="confirm-box" hidden>
+    <p id="confirm-text" tabindex="-1">Ton compte, tes vidéos sur Vidéophare, tes lumières et tes pièces vont être supprimés pour toujours. C’est bien ce que tu veux&nbsp;?</p>
+    <button id="confirm-btn" type="button">Oui, tout supprimer</button>
+    <button id="cancel-btn" type="button">Annuler</button>
+  </div>
+</form>
+<p id="message" role="status" tabindex="-1"></p>
 
+<h2>Ce qui est supprimé</h2>
+<ul>
+<li>Ton nom, ton adresse e-mail et ton mot de passe.</li>
+<li>Tes vidéos sur Vidéophare et leurs lumières.</li>
+<li>Les lumières que tu as données.</li>
+<li>Tes pièces et leur historique.</li>
+<li>Tes messages «&nbsp;En lumière&nbsp;», tes signalements et ta liste de créateurs masqués.</li>
+</ul>
+<p>Tes vidéos restent en ligne sur YouTube, TikTok et Instagram.</p>
+
+<h2>Ce qui peut rester</h2>
+<ul>
+<li>Un numéro technique, sans ton nom ni ton adresse e-mail, dans le journal des décisions de modération et dans l’historique de pièces des amis que tu as invités ou qui t’ont invité. Il sert à répondre à une contestation et à justifier les pièces déjà données, et il y reste tant que ces historiques existent. Écris-nous si tu veux qu’il soit effacé aussi.</li>
+<li>Le numéro d’une de tes vidéos YouTube, si quelqu’un l’a signalée avec l’ancienne version de l’application.</li>
+<li>Les journaux de sécurité du serveur (adresse IP, type d’appareil, date), pendant 7&nbsp;jours au plus. Un journal des connexions peut durer plus longtemps&nbsp;: nous l’effaçons si tu le demandes.</li>
+<li>Ton nom, tes vidéos, tes pièces et tes signalements, si une copie de sûreté temporaire a été faite juste avant, au moment d’une mise à jour du serveur. Nous l’effaçons 7&nbsp;jours au plus après l’avoir faite.</li>
+<li>Ce que Google, TikTok ou Meta ont reçu directement, qui suit leurs propres règles.</li>
+</ul>
+<p>Le détail est dans la <a href="privacy-policy.html#suppression">politique de confidentialité</a>.</p>
+
+<h2>Retirer seulement une vidéo</h2>
+<p>Tu peux garder ton compte et retirer une vidéo. Dans l’application&nbsp;: Publier, Mes vidéos, la vidéo, puis «&nbsp;Retirer de Vidéophare&nbsp;».</p>
+</main>
+
+<footer>
+  <div class="page">
+    <nav aria-label="Autres pages">
+      <a href="index.html">Accueil</a>
+      <a href="terms-of-service.html">Conditions d’utilisation</a>
+      <a href="privacy-policy.html">Politique de confidentialité</a>
+    </nav>
+    <p>Vidéophare est éditée par Amirouche Benbeka, développeur «&nbsp;Amieco&nbsp;» sur Google Play.</p>
+    <p>Contact&nbsp;: <a href="mailto:amirouchebenbeka50@gmail.com">amirouchebenbeka50@gmail.com</a></p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // Adresse et clé publiques du serveur : les mêmes que dans l’application.
   const SUPABASE_URL = 'https://ayacboowebxyufuifcgz.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable__W60SsCGBVIfqsqf5_IFpw_5wqoaAVq';
+  const HELP = 'écris-nous à amirouchebenbeka50@gmail.com, depuis l’adresse de ton compte.';
 
-  const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const find = (id) => document.getElementById(id);
+  const form = find('delete-form');
+  const email = find('email');
+  const password = find('password');
+  const submitButton = find('submit-btn');
+  const confirmBox = find('confirm-box');
+  const confirmButton = find('confirm-btn');
+  const cancelButton = find('cancel-btn');
+  const message = find('message');
 
-  const emailInput = document.getElementById('email');
-  const passwordInput = document.getElementById('password');
-  const submitButton = document.getElementById('submit-btn');
-  const confirmBox = document.getElementById('confirm-box');
-  const confirmButton = document.getElementById('confirm-btn');
-  const cancelButton = document.getElementById('cancel-btn');
-  const messageBox = document.getElementById('message');
+  async function post(path, body, token) {
+    const headers = { apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' };
 
-  function showMessage(text, type) {
-    messageBox.textContent = text;
-    messageBox.className = 'message ' + type;
+    if (token) headers.Authorization = 'Bearer ' + token;
+
+    try {
+      const response = await fetch(SUPABASE_URL + path, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(body)
+      });
+
+      return { status: response.status, answer: await response.json().catch(() => ({})) };
+    } catch {
+      throw new Error('Pas de connexion. Vérifie ton réseau, puis réessaie.');
+    }
   }
 
-  submitButton.addEventListener('click', () => {
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
+  async function deleteAccount() {
+    const signIn = await post('/auth/v1/token?grant_type=password', {
+      email: email.value.trim(),
+      password: password.value
+    });
 
-    if (!email || !password) {
-      showMessage('Entre ton adresse e-mail et ton mot de passe.', 'error');
+    if (signIn.status === 429) {
+      throw new Error('Trop d’essais. Attends quelques minutes, puis réessaie.');
+    }
+    if (signIn.answer.error_code === 'email_not_confirmed') {
+      throw new Error('Cette adresse n’a pas encore été confirmée. Pour supprimer ce compte, ' + HELP);
+    }
+    if (signIn.status >= 400 && signIn.status < 500) {
+      throw new Error('L’adresse ou le mot de passe ne correspond pas. Vérifie-les, puis réessaie.');
+    }
+    if (!signIn.answer.access_token) {
+      throw new Error('Le serveur ne répond pas. Réessaie plus tard, ou ' + HELP);
+    }
+
+    const deletion = await post('/functions/v1/delete-account', {}, signIn.answer.access_token);
+
+    if (deletion.status !== 200) {
+      throw new Error('Ton compte n’a pas pu être supprimé. Réessaie plus tard, ou ' + HELP);
+    }
+  }
+
+  function askConfirmation(isAsking) {
+    confirmBox.hidden = !isAsking;
+    submitButton.hidden = isAsking;
+    email.readOnly = isAsking;
+    password.readOnly = isAsking;
+  }
+
+  function say(text) {
+    message.textContent = text;
+    message.focus();
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    if (!confirmBox.hidden) return;
+    if (!email.value.trim() || !password.value) {
+      say('Écris ton adresse e-mail et ton mot de passe.');
+
       return;
     }
 
-    messageBox.className = 'message';
-    confirmBox.classList.add('visible');
-    submitButton.disabled = true;
+    message.textContent = '';
+    askConfirmation(true);
+    find('confirm-text').focus();
   });
 
   cancelButton.addEventListener('click', () => {
-    confirmBox.classList.remove('visible');
-    submitButton.disabled = false;
+    askConfirmation(false);
+    submitButton.focus();
   });
 
   confirmButton.addEventListener('click', async () => {
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
-
     confirmButton.disabled = true;
     cancelButton.disabled = true;
-    showMessage('Suppression en cours…', 'success');
+    message.textContent = 'Suppression en cours…';
 
     try {
-      const { data: signInData, error: signInError } =
-        await supabase.auth.signInWithPassword({ email, password });
-
-      if (signInError) {
-        throw new Error('Identifiants incorrects. Vérifie ton e-mail et ton mot de passe.');
-      }
-
-      const { error: deleteError } = await supabase.functions.invoke('delete-account');
-
-      if (deleteError) {
-        throw new Error('La suppression a échoué. Réessaie plus tard ou contacte le support.');
-      }
-
-      await supabase.auth.signOut();
-
-      showMessage('Ton compte et toutes tes données ont été supprimés.', 'success');
-      confirmBox.classList.remove('visible');
-      emailInput.value = '';
-      passwordInput.value = '';
+      await deleteAccount();
+      form.reset();
+      form.hidden = true;
+      say('Ton compte est supprimé, avec tes vidéos sur Vidéophare, tes lumières et tes pièces.');
     } catch (error) {
-      showMessage(error.message || 'Une erreur est survenue.', 'error');
-      confirmBox.classList.remove('visible');
-      submitButton.disabled = false;
+      askConfirmation(false);
+      say(error.message);
+    } finally {
       confirmButton.disabled = false;
       cancelButton.disabled = false;
     }
   });
+})();
 </script>
-
 </body>
 </html>

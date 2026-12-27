@@ -1,77 +1,260 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Politique de confidentialité — ChannelBoost</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politique de confidentialité – Vidéophare</title>
+<meta name="description" content="Quelles données Vidéophare (anciennement ChannelBoost) utilise, pourquoi, combien de temps, et comment les faire effacer.">
+<meta name="theme-color" content="#101c47">
 <style>
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 32px 20px 80px;
-    line-height: 1.6;
-    color: #1a1a1a;
+  :root {
+    --nuit: #101c47;
+    --lumiere: #ffd152;
+    --rouge: #f04a2a;
+    --creme: #fff3dc;
   }
-  h1 { font-size: 28px; }
-  h2 { font-size: 19px; margin-top: 40px; }
-  .updated { color: #666; font-size: 14px; }
-  code { background: #f2f2f2; padding: 2px 6px; border-radius: 4px; }
-  .todo { background: #fff4e5; border: 1px solid #f0c36d; border-radius: 8px; padding: 12px 16px; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--creme);
+    color: var(--nuit);
+    font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    overflow-wrap: break-word;
+  }
+  .page { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+  a { color: inherit; font-weight: 600; text-underline-offset: 0.2em; }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid var(--rouge);
+    outline-offset: 3px;
+  }
+
+  header { background: var(--nuit); color: var(--creme); border-bottom: 0.5rem solid var(--rouge); }
+  header .page { padding-top: 1.5rem; padding-bottom: 1.75rem; }
+  .nom { margin: 0; font-size: 0.9rem; }
+  .nom strong { color: var(--lumiere); font-size: 1.2rem; font-weight: 800; }
+  .nom a { font-weight: inherit; }
+  h1 { font-size: clamp(1.9rem, 8vw, 2.6rem); line-height: 1.12; margin: 1.25rem 0 0.75rem; }
+  .date { margin: 0; }
+
+  main.page { padding-top: 1.75rem; padding-bottom: 3rem; }
+  h2 { font-size: 1.4rem; line-height: 1.25; margin: 2.5rem 0 0.6rem; }
+  h3 { font-size: 1.12rem; line-height: 1.35; margin: 1.6rem 0 0.4rem; }
+  p, ul, ol, dl { margin: 0 0 0.9rem; }
+  ul, ol { padding-left: 1.35rem; }
+  li { margin-bottom: 0.4rem; }
+  .essentiel {
+    background: var(--lumiere);
+    border-radius: 1rem;
+    padding: 1.25rem 1.25rem 0.5rem;
+    margin-bottom: 1.75rem;
+  }
+  .essentiel h2 { margin-top: 0; }
+
+  footer { background: var(--nuit); color: var(--creme); }
+  footer .page { padding-top: 1.5rem; padding-bottom: 2rem; }
+  footer nav { margin-bottom: 1rem; }
+  footer nav a { display: block; padding: 0.6rem 0; }
+  footer p { margin-bottom: 0.5rem; }
+  dl { border-left: 0.3rem solid var(--lumiere); padding-left: 1rem; }
+  dt { font-weight: 700; }
+  dd { margin: 0 0 0.6rem; }
 </style>
 </head>
 <body>
 
-<h1>Politique de confidentialité — ChannelBoost</h1>
-<p class="updated">Dernière mise à jour : 5 décembre 2026</p>
+<header>
+  <div class="page">
+    <p class="nom"><strong><a href="index.html">Vidéophare</a></strong> (anciennement ChannelBoost)</p>
+    <h1>Politique de confidentialité</h1>
+    <p class="date">Dernière mise à jour&nbsp;: 27&nbsp;décembre 2026</p>
+  </div>
+</header>
 
-<h2>Responsable du traitement</h2>
-<p>Amieco exploite l'application ChannelBoost, joignable à amirouchebenbeka50@gmail.com</p>
-
-<h2>Données traitées</h2>
+<main class="page">
+<section class="essentiel" aria-labelledby="essentiel">
+<h2 id="essentiel">L’essentiel</h2>
 <ul>
-  <li><strong>Compte</strong> : adresse e-mail, mot de passe (hashé), nom affiché.</li>
-  <li><strong>Profil créateur</strong> : nom et URL de chaîne YouTube renseignés par l'utilisateur.</li>
-  <li><strong>Vidéos proposées</strong> : lien des vidéos YouTube publiques que vous ajoutez. Elles sont affichées aux autres utilisateurs dans le fil de l'application.</li>
-  <li><strong>Parrainage</strong> : votre code de parrainage et, le cas échéant, le compte qui vous a parrainé.</li>
-  <li><strong>Portefeuille</strong> : solde de pièces et historique des transactions.</li>
-  <li><strong>Achats</strong> : référence et jeton des achats de pièces effectués via Google Play, pour vérifier l'achat et créditer les pièces. Nous ne recevons jamais vos données de carte bancaire.</li>
-  <li><strong>Placements sponsorisés</strong> : vidéo boostée, coût, horodatage.</li>
-  <li><strong>Signalements</strong> : vidéo signalée, motif, horodatage.</li>
-  <li><strong>Données techniques de sécurité</strong> : jeton de session stocké sur l'appareil.</li>
+<li>Tu peux regarder le fil de vidéos sans donner ton nom ni ton adresse e-mail.</li>
+<li>Avec un compte, nous gardons ce qu’il faut pour le faire marcher&nbsp;: ton nom, ton adresse e-mail, tes vidéos et ce que tu fais dans l’application.</li>
+<li>L’application ne demande ni ta position GPS, ni tes contacts, ni tes photos, ni ton micro, ni ta caméra.</li>
+<li>Les lecteurs de YouTube, TikTok et Instagram, et les publicités de Google, ne s’ouvrent que si tu le choisis. Les titres et les images des vidéos YouTube, eux, se chargent avec le fil.</li>
+<li>Tu peux supprimer ton compte et tes données toi-même, à tout moment.</li>
 </ul>
-<p>L'application ne se connecte pas à votre compte YouTube ou Google : seules les informations publiques des vidéos (titre, chaîne, miniature) sont lues auprès de YouTube.</p>
+</section>
 
-<h2>Publicité</h2>
-<p>L'application affiche des publicités récompensées fournies par Google AdMob. Pour afficher ces publicités, en mesurer l'audience et lutter contre la fraude, Google peut collecter et traiter des données techniques : identifiant publicitaire de l'appareil, interactions avec l'application et avec la publicité, données de diagnostic (plantages, performances) et position approximative déduite de l'adresse IP. L'application ne demande jamais l'autorisation de géolocalisation. Ces traitements dépendent des choix de consentement qui vous sont proposés au premier lancement.</p>
+<h2>1. Qui est responsable</h2>
+<p>Amirouche Benbeka, éditeur de Vidéophare (anciennement ChannelBoost), développeur «&nbsp;Amieco&nbsp;» sur Google Play. Pour toute question sur tes données&nbsp;: <a href="mailto:amirouchebenbeka50@gmail.com">amirouchebenbeka50@gmail.com</a>. Dans cette page, «&nbsp;nous&nbsp;» désigne l’éditeur.</p>
 
-<h2>Contenus proposés par les utilisateurs</h2>
-<p>Chaque vidéo du fil peut être signalée depuis l'application. Une vidéo signalée peut être masquée, et un compte qui enfreint les règles peut être supprimé.</p>
-<p>Vous pouvez aussi masquer vous-même une vidéo, ou toutes les vidéos d'une chaîne, pour ne plus les voir dans votre fil. Ce choix est enregistré uniquement sur votre appareil et peut être annulé à tout moment depuis le fil.</p>
+<h2>2. Les données, et pourquoi</h2>
 
-<h2>Finalités</h2>
-<p>Les données sont utilisées pour fournir le service, sécuriser les transactions, prévenir la fraude, modérer les contenus, répondre aux demandes d'assistance et respecter les obligations légales.</p>
+<h3>Ton compte</h3>
+<dl>
+<dt>Quelles données</dt>
+<dd>Ton nom, ton adresse e-mail, ton mot de passe (gardé sous une forme que personne ne peut relire), la date de création du compte, la version des conditions que tu as acceptée, avec la date, ton code d’invitation et, si tu as entré le code d’un ami, le lien entre vos deux comptes.</dd>
+<dt>Pourquoi</dt>
+<dd>Créer ton compte, te reconnaître, afficher ton nom avec tes vidéos, t’aider si tu oublies ton mot de passe, ajouter les pièces d’une invitation.</dd>
+<dt>Base légale</dt>
+<dd>Le contrat, c’est-à-dire les conditions que tu acceptes&nbsp;: sans ces données, ton compte ne peut pas marcher.</dd>
+<dt>Combien de temps</dt>
+<dd>Jusqu’à la suppression de ton compte.</dd>
+</dl>
 
-<h2>Conservation</h2>
-<p>Vos données sont conservées tant que votre compte est actif. En cas de
-suppression de compte, votre profil, vos vidéos proposées, votre portefeuille, vos placements,
-votre historique de transactions et vos signalements sont effacés
-immédiatement et définitivement de notre base. Certaines données
-techniques de sécurité (journaux d'accès) peuvent être conservées jusqu'à
-30 jours supplémentaires à des fins de prévention de la fraude, avant
-suppression définitive.</p>
+<h3>Ce que tu fais dans l’application</h3>
+<dl>
+<dt>Quelles données</dt>
+<dd>Les vidéos que tu proposes (leur numéro, leur réseau, leur forme, ton petit mot&nbsp;; pour TikTok et Instagram, aussi le titre et le nom du compte que tu écris), les lumières que tu donnes, tes pièces et leur historique, tes messages «&nbsp;En lumière&nbsp;», les créateurs que tu masques.</dd>
+<dt>Pourquoi</dt>
+<dd>Faire marcher le fil, les lumières et les pièces.</dd>
+<dt>Qui peut les voir</dt>
+<dd>Tout le monde voit ton nom, tes vidéos, leur nombre de lumières et ton message «&nbsp;En lumière&nbsp;». Les autres membres ne voient ni qui a donné une lumière, ni tes pièces, ni les créateurs que tu masques.</dd>
+<dt>Base légale</dt>
+<dd>Le contrat.</dd>
+<dt>Combien de temps</dt>
+<dd>Jusqu’à la suppression de ton compte. Une vidéo que tu retires est effacée avec ses lumières.</dd>
+</dl>
 
-<h2>Droits et suppression du compte</h2>
-<p>Vous pouvez demander l'accès ou la rectification de vos données à amirouchebenbeka50@gmail.com</p>
-<p>La suppression du compte est disponible directement dans l'application (Réglages &gt; Supprimer mon compte), ou sans avoir l'application installée via <a href="delete-account.html">cette page</a>.</p>
-<p>
-  Tu peux aussi nous écrire à amirouchebenbeka50@gmail.com avec l'adresse
-  e-mail associée à ton compte pour qu'on s'en charge manuellement. Ta
-  demande sera traitée sous 30 jours.
-</p>
+<h3>Les signalements et les vérifications</h3>
+<dl>
+<dt>Quelles données</dt>
+<dd>Ce que tu signales, le motif, ta précision si tu en écris une, la date et ton compte. Les décisions prises sur une vidéo ou un compte sont notées avec leur date et des numéros techniques.</dd>
+<dt>Pourquoi</dt>
+<dd>Retirer ce qui est interdit, protéger les membres, t’écrire ce qui a été décidé, répondre à une contestation.</dd>
+<dt>Qui peut les voir</dt>
+<dd>Les personnes chargées de vérifier. L’application leur montre le motif et ta précision, pas ton nom. L’auteur d’une vidéo masquée voit seulement le motif, jamais qui l’a signalée ni ce que tu as écrit.</dd>
+<dt>Base légale</dt>
+<dd>Nos obligations légales contre les contenus illégaux, et notre intérêt légitime à garder une application sûre.</dd>
+<dt>Combien de temps</dt>
+<dd>Un signalement&nbsp;: jusqu’à la suppression du compte qui l’a envoyé, au plus tard. Une décision&nbsp;: le temps nécessaire pour répondre à une contestation et empêcher un contenu interdit de revenir.</dd>
+</dl>
 
-<h2>Contact</h2>
-<p>Pour toute question relative à la confidentialité : amirouchebenbeka50@gmail.com</p>
+<h3>La sécurité</h3>
+<dl>
+<dt>Quelles données</dt>
+<dd>L’adresse IP, le type d’appareil et la date, quand ton téléphone parle à notre serveur.</dd>
+<dt>Pourquoi</dt>
+<dd>Empêcher les abus et trouver les pannes.</dd>
+<dt>Base légale</dt>
+<dd>Notre intérêt légitime à protéger l’application et ses membres.</dd>
+<dt>Combien de temps</dt>
+<dd>7&nbsp;jours au plus dans les journaux du serveur. Ces informations restent aussi liées à ta connexion tant que tu ne te déconnectes pas. Un journal des connexions peut les garder plus longtemps&nbsp;: nous les effaçons si tu le demandes.</dd>
+</dl>
+
+<h3>Tes messages</h3>
+<dl>
+<dt>Quelles données</dt>
+<dd>Ton adresse e-mail et ce que tu nous écris. Notre messagerie est Gmail, de Google.</dd>
+<dt>Pourquoi</dt>
+<dd>Te répondre.</dd>
+<dt>Base légale</dt>
+<dd>Notre intérêt légitime à te répondre, ou la loi quand tu demandes à exercer tes droits.</dd>
+<dt>Combien de temps</dt>
+<dd>Le temps de traiter ta demande et, si la loi le demande, d’en garder la preuve.</dd>
+</dl>
+
+<h3>Sur ton téléphone</h3>
+<dl>
+<dt>Quelles données</dt>
+<dd>Ta connexion, l’affichage choisi, tes choix de lecture, la version des conditions acceptée, les vidéos que tu as signalées, l’heure de la dernière proposition de publicité et, sans compte, les créateurs que tu masques.</dd>
+<dt>Pourquoi</dt>
+<dd>Retrouver l’application comme tu l’as laissée. Ces informations sont nécessaires au service que tu demandes.</dd>
+<dt>Combien de temps</dt>
+<dd>Jusqu’à ce que tu effaces les données de l’application ou que tu la désinstalles. Elles ne partent pas dans la sauvegarde du téléphone.</dd>
+</dl>
+<p>Pour la publicité et les lecteurs de vidéos, lis les deux parties suivantes.</p>
+
+<h2>3. YouTube, TikTok et Instagram</h2>
+<p>Les vidéos restent chez YouTube, TikTok et Instagram. Quand ton téléphone se connecte à eux, ils reçoivent au moins ton adresse IP et le type de ton appareil. Ils appliquent alors leurs propres règles&nbsp;: <a href="https://policies.google.com/privacy">Google et YouTube</a>, <a href="https://www.tiktok.com/legal/privacy-policy">TikTok</a>, <a href="https://privacycenter.instagram.com/policy">Instagram (Meta)</a>.</p>
+
+<h3>Les services API YouTube</h3>
+<p>Vidéophare utilise les services API YouTube, fournis par Google selon ses <a href="https://policies.google.com/privacy">règles de confidentialité</a>. Dès que le fil s’affiche, et quand tu proposes une vidéo YouTube, ton téléphone demande à YouTube les informations publiques des vidéos&nbsp;: titre, chaîne, durée, image, et si elles peuvent être lues ici. C’est nécessaire pour te montrer le fil (notre intérêt légitime). L’application ne te demande jamais de te connecter à YouTube et ne voit rien de ton compte YouTube.</p>
+<p>Notre serveur garde seulement le numéro et la forme de la vidéo. Le reste est gardé quelques heures au plus dans la mémoire de ton téléphone, puis relu chez YouTube. Ces informations ne sont jamais gardées plus de 30&nbsp;jours.</p>
+
+<h3>Les lecteurs</h3>
+<p>Avant la première vidéo de chaque réseau, l’application te demande si tu veux la lire ici ou l’ouvrir chez lui. Le lecteur se charge seulement si tu choisis «&nbsp;Lire ici&nbsp;»&nbsp;: la base légale est ton accord. Le réseau peut alors savoir quelle vidéo tu regardes, déposer des traceurs sur ton téléphone (des cookies, par exemple) et montrer ses propres publicités. Tu peux changer d’avis dans Compte, «&nbsp;Lecture des vidéos&nbsp;».</p>
+<p>Pour lutter contre la fraude, la partie d’Android qui affiche les pages web transmet aussi au lecteur YouTube le nom, la version et la signature de l’application, avec une attestation des services Google Play sur la fiabilité de l’appareil. Nous ne recevons pas cette attestation.</p>
+
+<h3>Quand tu colles un lien</h3>
+<p>Quand tu proposes une vidéo TikTok ou Instagram, ton téléphone peut interroger TikTok ou Meta pour retrouver la vidéo et savoir si elle peut être montrée ici. Nous ne gardons pas leur réponse, seulement le numéro de la vidéo.</p>
+
+<h2>4. La publicité</h2>
+<p>Les publicités viennent de Google AdMob. Elles se lancent seulement quand tu choisis d’en regarder une pour gagner des pièces.</p>
+<p><strong>Ce que Google peut recevoir&nbsp;:</strong> l’identifiant publicitaire de ton téléphone, ton adresse IP, qui donne une position approximative, l’ouverture de l’application, les publicités vues ou touchées, et des informations sur l’appareil et les pannes. Nous lui transmettons aussi le numéro technique de ton compte, pour qu’il confirme que tu as regardé la publicité en entier. Nous ne lui donnons ni ton nom ni ton adresse e-mail.</p>
+<p><strong>Ce que nous gardons&nbsp;:</strong> la date, les 20&nbsp;pièces gagnées et le numéro de la publicité envoyé par Google, dans l’historique de tes pièces, jusqu’à la suppression de ton compte.</p>
+<p><strong>Ton accord&nbsp;:</strong> c’est la base légale. Là où la loi l’exige, Google te le demande avant la première publicité. Quand tu ouvres l’application avec un compte, elle vérifie auprès de Google où en est cet accord. Si tu l’as déjà donné, ou si la loi de ton pays ne le demande pas, une publicité peut être préparée à l’avance. Google peut alors déjà recevoir les informations ci-dessus. Tu peux changer d’avis à tout moment dans Compte, «&nbsp;Mes choix publicitaires&nbsp;», et réinitialiser ou supprimer l’identifiant publicitaire dans les réglages de ton téléphone.</p>
+<p>Pour en savoir plus&nbsp;: <a href="https://policies.google.com/technologies/partner-sites">comment Google utilise les données des applications qui utilisent ses services</a>.</p>
+
+<h2>5. Qui reçoit des données</h2>
+<ul>
+<li><strong>Supabase</strong> garde pour nous les comptes et la base de données, à Francfort (Allemagne), dans un centre d’Amazon Web Services.</li>
+<li><strong>Google</strong> fournit les publicités (AdMob), les vidéos YouTube et notre messagerie (Gmail).</li>
+<li><strong>TikTok</strong> et <strong>Meta</strong> (Instagram) fournissent leurs vidéos, quand tu choisis de les lire ici ou que tu colles un de leurs liens.</li>
+<li><strong>GitHub</strong> héberge ces pages web et reçoit l’adresse IP des personnes qui les visitent.</li>
+<li><strong>Les autorités</strong>, quand la loi l’exige ou pour protéger un enfant en danger.</li>
+</ul>
+<p>Nous ne vendons pas tes données.</p>
+
+<h2>6. Hors d’Europe</h2>
+<p>La base de données est en Allemagne. Supabase est une société de Singapour&nbsp;: ses équipes peuvent accéder à des données depuis Singapour ou les États-Unis pour faire marcher le service. Ces accès sont encadrés par les clauses types de la Commission européenne.</p>
+<p>Google, TikTok, Meta et GitHub peuvent aussi traiter des données hors d’Europe, notamment aux États-Unis. Ils s’appuient sur les protections prévues par le droit européen, décrites dans leurs règles&nbsp;: décision de la Commission européenne ou clauses types.</p>
+<p>Écris-nous pour savoir où lire ces clauses types.</p>
+
+<h2>7. Ce qui est automatique, ce qu’une personne décide</h2>
+<p>Une vidéo signalée par 3&nbsp;comptes différents est masquée automatiquement. Quand un enfant peut être en danger, un seul signalement peut suffire. C’est provisoire&nbsp;: une personne vérifie ensuite et décide. Un message «&nbsp;En lumière&nbsp;» peut aussi être arrêté automatiquement. Dans les deux cas, tu peux <a href="terms-of-service.html#contester">contester</a> en nous écrivant.</p>
+<p>Le fil est classé de la même façon pour tout le monde. Nous ne faisons pas de profil de tes goûts.</p>
+
+<h2>8. Tes choix</h2>
+<ul>
+<li>Regarder sans compte.</li>
+<li>Lire les vidéos ici ou chez leur réseau&nbsp;: Compte, «&nbsp;Lecture des vidéos&nbsp;».</li>
+<li>Accepter ou refuser les publicités&nbsp;: Compte, «&nbsp;Mes choix publicitaires&nbsp;».</li>
+<li>Changer ton nom, retirer une vidéo, ne plus voir un créateur.</li>
+<li>Supprimer ton compte, dans l’application ou sur <a href="delete-account.html">cette page</a>.</li>
+</ul>
+<p>Pour créer un compte, le nom, l’adresse e-mail et le mot de passe sont obligatoires. Tout le reste est facultatif.</p>
+
+<h2>9. Tes droits</h2>
+<p>Tu peux nous demander&nbsp;:</p>
+<ul>
+<li>de te montrer tes données et de t’en donner une copie&nbsp;;</li>
+<li>de les corriger ou de les effacer&nbsp;;</li>
+<li>d’en limiter l’usage, ou de ne plus les utiliser quand la base est notre intérêt légitime&nbsp;;</li>
+<li>de te les envoyer sous une forme que tu peux utiliser ailleurs&nbsp;;</li>
+<li>de suivre tes consignes sur ce qu’elles deviennent après ta mort.</li>
+</ul>
+<p>Quand la base est ton accord, tu peux le retirer à tout moment. Écris à <a href="mailto:amirouchebenbeka50@gmail.com">amirouchebenbeka50@gmail.com</a>, si possible depuis l’adresse de ton compte. C’est gratuit, et nous répondons en un mois au plus. Si tu demandes à supprimer ton compte ou tes données, c’est fait en 7&nbsp;jours au plus.</p>
+<p>Si la réponse ne te convient pas, tu peux te plaindre à la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>, l’autorité française qui protège les données personnelles.</p>
+
+<h2 id="suppression">10. Quand tu supprimes ton compte</h2>
+<p><strong>Ce qui est effacé&nbsp;:</strong> ton nom, ton adresse e-mail, ton mot de passe, tes vidéos sur Vidéophare et leurs lumières, les lumières que tu as données, tes pièces et leur historique, tes messages «&nbsp;En lumière&nbsp;», tes signalements et ta liste de créateurs masqués.</p>
+<p><strong>Ce qui peut rester&nbsp;:</strong> un numéro technique, sans ton nom ni ton adresse e-mail, dans le journal des décisions et dans l’historique de pièces des amis que tu as invités ou qui t’ont invité&nbsp;; le numéro d’une de tes vidéos YouTube, si quelqu’un l’a signalée avec l’ancienne version de l’application&nbsp;; les journaux de sécurité décrits plus haut&nbsp;; et ce que Google, TikTok ou Meta ont reçu directement, qui suit leurs propres règles.</p>
+<p><strong>Copie de sûreté&nbsp;:</strong> au moment d’une mise à jour du serveur, nous pouvons faire une copie temporaire des noms, des vidéos, des pièces et des signalements, sans les adresses e-mail ni les mots de passe. Si tu supprimes ton compte juste après, ces données restent dans la copie jusqu’à ce que nous l’effacions, 7&nbsp;jours au plus après l’avoir faite.</p>
+<p>Supprimer l’application de ton téléphone ne supprime pas ton compte.</p>
+
+<h2>11. Mineurs</h2>
+<p>Vidéophare est réservée aux personnes de 18&nbsp;ans ou plus. Nous ne cherchons pas à recueillir des données de mineurs. Si un mineur a créé un compte, écris-nous&nbsp;: nous le supprimerons.</p>
+
+<h2>12. Sécurité</h2>
+<p>Les échanges entre ton téléphone et notre serveur sont chiffrés (HTTPS). Le mot de passe n’est jamais gardé en clair. Chaque membre n’a accès qu’à ses propres informations privées. Si un incident touchait tes données, nous préviendrions la CNIL et toi quand la loi le demande.</p>
+
+<h2>13. Changements</h2>
+<p>Si cette page change, la date en haut change aussi. Si le changement est important, l’application te redemande ton accord.</p>
+
+<h2>14. Nous écrire</h2>
+<p>Pour toute question&nbsp;: <a href="mailto:amirouchebenbeka50@gmail.com">amirouchebenbeka50@gmail.com</a>.</p>
+</main>
+
+<footer>
+  <div class="page">
+    <nav aria-label="Autres pages">
+      <a href="index.html">Accueil</a>
+      <a href="terms-of-service.html">Conditions d’utilisation</a>
+      <a href="delete-account.html">Supprimer mon compte</a>
+    </nav>
+    <p>Vidéophare est éditée par Amirouche Benbeka, développeur «&nbsp;Amieco&nbsp;» sur Google Play.</p>
+    <p>Contact&nbsp;: <a href="mailto:amirouchebenbeka50@gmail.com">amirouchebenbeka50@gmail.com</a></p>
+  </div>
+</footer>
 
 </body>
 </html>
